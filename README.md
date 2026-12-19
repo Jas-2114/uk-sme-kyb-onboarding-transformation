@@ -7,7 +7,7 @@ End-to-end Business Analysis case study: Redesigning UK SME banking onboarding &
 ### Market Context (Late-2026 UK Reality)
 * **ECCTA Enforcement Wave:** The 12-month transition window for existing UK company directors and Persons with Significant Control (PSCs) to verify their identity with Companies House closed in November 2026, leaving **11.4% of UK companies** on a compliance or enforcement pathway.
 * **Onboarding Friction:** A September 2026 survey of 403 UK business decision-makers found that **91%** of business banking applicants were asked for additional documents after submitting their application, and **28%** of complex businesses cited gathering shareholder/beneficial-owner (UBO) details as their single biggest delay.
-* **Regulatory & Commercial Risk:** Analysis of UK FCA AML enforcement actions shows **68%** involved poor-quality customer or company data, while **70%** of financial institutions report losing clients due to inefficient onboarding.
+* **Regulatory & Commercial Risk:** Analysis of UK FCA AML enforcement actions (2020–2025) shows **68%** involved poor-quality customer or company data, while a 2025 global industry survey by Fenergo found **70%** of financial institutions lost clients due to inefficient onboarding.
 
 ### Problem Statement (Meridian Business Bank — Modeled Scenario)
 Meridian Business Bank's SME onboarding workflow treats all business applications through a largely manual, linear Know Your Business (KYB) review. Following the November 2026 ECCTA identity verification deadline, an increase in Companies House verification flags and layered beneficial-ownership structures has created a severe bottleneck.
