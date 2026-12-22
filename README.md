@@ -37,7 +37,29 @@ Meridian Business Bank's SME onboarding workflow treats all business application
 * **Compliance:** Maintain a **100% immutable audit trail** of every API check, risk score, and human override for FCA inspection.
 
 ---
+---
 
+## 4. Process Transformation (As-Is vs. To-Be)
+
+### As-Is Process: Current Manual KYB Workflow (9-Day Average)
+Today, every SME application—regardless of how simple or low-risk it is—follows a linear, human-dependent review. Missing ECCTA director verifications or shareholder details trigger manual email loops, causing severe analyst backlogs and a 22% drop-off rate.
+
+```mermaid
+flowchart TD
+    A([SME Submits Online Application]) --> B[Application Enters Single Manual Queue]
+    B --> C[Analyst Manually Checks Companies House & SIC Code]
+    C --> D{All Director IDs & UBOs Complete?}
+    D -->|No - Missing Docs or ECCTA Flag| E[Analyst Sends Manual Email Request]
+    E --> F{Applicant Replies Within 7 Days?}
+    F -->|No| G([Applicant Abandons - 22% Drop-Off])
+    F -->|Yes| B
+    D -->|Yes| H[Analyst Runs Manual Sanctions & Risk Check]
+    H --> I[Manual Senior Sign-Off]
+    I --> J([Account Opened - Avg 9 Business Days])
+
+    style B fill:#ffe6e6,stroke:#cc0000
+    style E fill:#ffe6e6,stroke:#cc0000
+    style G fill:#ffcccc,stroke:#990000
 ### Sources & Assumptions
 * *Market and regulatory statistics are sourced from Companies House Official Press Release (18 November 2026) and Kyckr (2026 UK Business Banking Onboarding & FCA AML reports).*
 * *Meridian Business Bank and its internal operational baseline metrics are modeled for this self-initiated Business Analysis portfolio case study.*
