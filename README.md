@@ -60,6 +60,11 @@ flowchart TD
     style B fill:#ffe6e6,stroke:#cc0000
     style E fill:#ffe6e6,stroke:#cc0000
     style G fill:#ffcccc,stroke:#990000
+    ```
+    **Key As-Is Pain Points Identified:**
+* **No Risk Triage:** Low-risk single-director UK firms wait in the same manual queue as complex offshore structures.
+* **Manual "Email Tennis":** Analysts spend 60%+ of their time chasing routine ECCTA verification gaps and missing documents via email.
+* **Re-Entry Delay:** When an applicant finally emails a document back, their case drops to the back of the queue again.
 
 ---
 
