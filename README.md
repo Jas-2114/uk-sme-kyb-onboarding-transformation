@@ -60,7 +60,7 @@ flowchart TD
     style B fill:#ffe6e6,stroke:#cc0000
     style E fill:#ffe6e6,stroke:#cc0000
     style G fill:#ffcccc,stroke:#990000
-    
+---    
 ### Sources & Assumptions
 * *Market and regulatory statistics are sourced from Companies House Official Press Release (18 November 2026) and Kyckr (2026 UK Business Banking Onboarding & FCA AML reports).*
 * *Meridian Business Bank and its internal operational baseline metrics are modeled for this self-initiated Business Analysis portfolio case study.*
