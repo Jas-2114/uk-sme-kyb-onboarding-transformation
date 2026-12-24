@@ -41,30 +41,30 @@ Meridian Business Bank's SME onboarding workflow treats all business application
 
 ## 4. Process Transformation (As-Is vs. To-Be)
 
-### As-Is Process: Current Manual KYB Workflow (9-Day Average)
-Today, every SME application—regardless of how simple or low-risk it is—follows a linear, human-dependent review. Missing ECCTA director verifications or shareholder details trigger manual email loops, causing severe analyst backlogs and a 22% drop-off rate.
+### As-Is Process: Legacy API Lookup + Manual Exception Bottleneck (9-Day Average)
+While Meridian Business Bank runs an automated Companies House lookup at intake, its rigid "Pass or Refer" workflow lacks dynamic risk triage and self-serve remediation. Any post-Nov 2026 ECCTA verification gap, UBO mismatch, or screening false positive dumps the entire case into a single manual compliance queue—triggering email loops and a 22% drop-off rate.
 
 ```mermaid
 flowchart TD
-    A([SME Submits Online Application]) --> B[Application Enters Single Manual Queue]
-    B --> C[Analyst Manually Checks Companies House & SIC Code]
-    C --> D{All Director IDs & UBOs Complete?}
-    D -->|No - Missing Docs or ECCTA Flag| E[Analyst Sends Manual Email Request]
-    E --> F{Applicant Replies Within 7 Days?}
-    F -->|No| G([Applicant Abandons - 22% Drop-Off])
-    F -->|Yes| B
-    D -->|Yes| H[Analyst Runs Manual Sanctions & Risk Check]
-    H --> I[Manual Senior Sign-Off]
+    A([SME Submits Online Application]) --> B[Basic Companies House & Sanctions API Check]
+    B --> C{100% Clean Match & All ECCTA Verified?}
+    C -->|No - ECCTA Flag, UBO Mismatch, or Alert| D[Dumped Into Single Manual Compliance Queue]
+    D --> E[Analyst Manually Reconciles Docs, UBOs & False Positives]
+    E --> F[Analyst Sends Manual Email Request]
+    F --> G{Applicant Replies Within 7 Days?}
+    G -->|No| H([Applicant Abandons - 22% Drop-Off])
+    G -->|Yes| D
+    C -->|Yes| I[Standard Analyst Spot-Check & Senior Sign-Off]
     I --> J([Account Opened - Avg 9 Business Days])
 
-    style B fill:#ffe6e6,stroke:#cc0000
-    style E fill:#ffe6e6,stroke:#cc0000
-    style G fill:#ffcccc,stroke:#990000
+    style D fill:#ffe6e6,stroke:#cc0000
+    style F fill:#ffe6e6,stroke:#cc0000
+    style H fill:#ffcccc,stroke:#990000
 ```
 **Key As-Is Pain Points Identified:**
-* **No Risk Triage:** Low-risk single-director UK firms wait in the same manual queue as complex offshore structures.
-* **Manual "Email Tennis":** Analysts spend 60%+ of their time chasing routine ECCTA verification gaps and missing documents via email.
-* **Re-Entry Delay:** When an applicant finally emails a document back, their case drops to the back of the queue again.
+* **Rigid "Pass or Refer" Triage:** Routine, fixable issues (like one unverified ECCTA director) land in the exact same manual queue as high-risk offshore structures.
+* **Manual Exception Handling & "Email Tennis":** Analysts spend 60%+ of their time manually reconciling routine data mismatches and chasing documents via email.
+* **Re-Entry Delay:** When an applicant finally emails a document back, their case drops to the back of the manual queue instead of resuming automatically.
 
 ---
 
