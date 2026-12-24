@@ -48,18 +48,21 @@ While Meridian Business Bank runs an automated Companies House lookup at intake,
 flowchart TD
     A([SME Submits Online Application]) --> B[Basic Companies House & Sanctions API Check]
     B --> C{100% Clean Match & All ECCTA Verified?}
+    C -->|Yes - Clean Case| I[Manual Analyst Spot-Check - 2 to 4 Days]
     C -->|No - ECCTA Flag, UBO Mismatch, or Alert| D[Dumped Into Single Manual Compliance Queue]
-    D --> E[Analyst Manually Reconciles Docs, UBOs & False Positives]
-    E --> F[Analyst Sends Manual Email Request]
-    F --> G{Applicant Replies Within 7 Days?}
-    G -->|No| H([Applicant Abandons - 22% Drop-Off])
-    G -->|Yes| D
-    C -->|Yes| I[Standard Analyst Spot-Check & Senior Sign-Off]
-    I --> J([Account Opened - Avg 9 Business Days])
+    D --> E[Analyst Manually Reconciles Docs, UBOs & Alerts]
+    E --> F{Missing Docs or Unverified ID?}
+    F -->|Yes| G[Analyst Sends Manual Email Request]
+    G --> H{Applicant Replies Within 7 Days?}
+    H -->|No| X([Applicant Abandons - 22% Drop-Off])
+    H -->|Yes| D
+    F -->|No - All Cleared| J[Mandatory Senior Sign-Off]
+    I --> J
+    J --> K([Account Opened - Blended Avg 9 Business Days])
 
     style D fill:#ffe6e6,stroke:#cc0000
-    style F fill:#ffe6e6,stroke:#cc0000
-    style H fill:#ffcccc,stroke:#990000
+    style G fill:#ffe6e6,stroke:#cc0000
+    style X fill:#ffcccc,stroke:#990000
 ```
 **Key As-Is Pain Points Identified:**
 * **Rigid "Pass or Refer" Triage:** Routine, fixable issues (like one unverified ECCTA director) land in the exact same manual queue as high-risk offshore structures.
