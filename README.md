@@ -69,7 +69,7 @@ flowchart TD
     D --> E[Analyst Reconciles Docs, UBOs & Alerts]
     E --> F{Missing Docs or Unverified ID?}
     F -->|Yes| G[Analyst Sends Manual Email Request]
-    G --> H{Reply Within 7 Days (RFI Window)?}
+    G --> H{"Reply Within 7 Days (RFI Window)?"}
     H -->|No| X([Applicant Drops Off - 22% Abandonment])
     H -->|Yes| D
     F -->|No - Cleared| J[Mandatory Senior Sign Off]
@@ -102,7 +102,7 @@ flowchart TD
     G2 -.-> G3[Post Approval 5% Compliance QA Check]
 
     C -->|Amber: Fixable ECCTA or Doc Gap| M1[Self Serve Portal Link & Automated Reminders]
-    M1 --> M2{Fixed Within 14 Days (RFI Window)?}
+    M1 --> M2{"Fixed Within 14 Days (RFI Window)?"}
     M2 -->|No| M3([Auto Expired - Zero Analyst Effort])
     M2 -->|Yes - Webhook Resumes Case| M4{Re-Check Clean?}
     M4 -->|Yes| G1
