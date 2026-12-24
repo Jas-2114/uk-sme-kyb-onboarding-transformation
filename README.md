@@ -1,98 +1,118 @@
-# UK SME Banking Onboarding & ECCTA-Ready KYB Transformation
+# UK SME Onboarding & KYB Redesign (ECCTA)
 
-## 1. Executive Summary & Problem Statement
+This is a Business Analysis case study looking at how a mid-tier UK business bank can fix slow SME account opening without weakening anti-money laundering (AML) controls.
 
-### Market Context (Late-2026 UK Reality)
-* **ECCTA Enforcement Wave:** The 12-month transition window for existing UK company directors and Persons with Significant Control (PSCs) to verify their identity with Companies House closed in November 2026, leaving **11.4%** of UK companies on a compliance or enforcement pathway.
-* **Onboarding Friction:** A September 2026 survey of 403 UK business decision-makers found that **91%** of business banking applicants were asked for additional documents after submitting their application, and **28%** of complex businesses cited gathering shareholder/beneficial-owner (UBO) details as their single biggest delay.
-* **Regulatory & Commercial Risk:** Analysis of UK FCA AML enforcement actions (2020–2025) shows **68%** involved poor-quality customer or company data, while a **2025** global industry survey by Fenergo found **70%** of financial institutions lost clients due to inefficient onboarding.
-
-### Problem Statement (Meridian Business Bank — Modeled Scenario)
-Meridian Business Bank runs a basic Companies House and sanctions API check at intake, but relies on a rigid **"Pass or Refer"** workflow with no dynamic risk triage or self-serve remediation. Following the November 2026 ECCTA identity verification deadline, an increase in unverified director flags, layered beneficial-ownership structures, and screening alerts has flooded the bank's single manual compliance queue—while even clean cases wait for manual spot-checks and senior sign-off.
-
-* **Impact:** Blended average SME onboarding time has stretched to **9 business days**, **22%** of legitimate applicants abandon mid-application due to repeated email chases, and Compliance Analysts spend over **60%** of their time reconciling routine, low-risk verification gaps instead of investigating genuine financial crime risks.
+I modeled the operational numbers around a fictional UK bank (**Meridian Business Bank**, handling ~2,000 SME applications a month), anchored in real UK market and regulatory data from late 2025 and 2026.
 
 ---
 
-## 2. Stakeholder Map
+## 1. Why this problem matters right now
 
-| Stakeholder | Primary Goal | Core Fear / Constraint |
+Opening a UK business account is still painfully slow at most banks outside the digital challengers. Three things made this worse heading into late 2026:
+
+* **The November 2026 ECCTA deadline:** Companies House closed its 12-month identity verification window for existing directors and Persons with Significant Control (PSCs) in November 2026. By mid-November, **11.4%** of UK companies had still ended up on a compliance or enforcement pathway.
+* **Heavy document friction:** A September 2026 Kyckr survey of 403 UK business decision-makers found **91%** were asked for extra documents after applying, and **28%** of complex businesses said gathering shareholder and beneficial owner (UBO) details caused their biggest delay.
+* **Regulatory and commercial pressure:** A January 2026 Kyckr review of UK FCA AML fines from 2020 to 2025 showed **68%** involved poor customer or company data. On the commercial side, Fenergo's 2025 industry survey found **70%** of financial institutions lost clients directly because of slow onboarding.
+
+---
+
+## 2. What is broken at Meridian Business Bank
+
+Meridian already runs a basic Companies House and sanctions API check when an SME applies. The problem is what happens next.
+
+The bank uses a rigid **Pass or Refer** setup. If an application comes back with a missing ECCTA director verification, a UBO mismatch, or a routine screening false positive, the system dumps the whole case into one manual compliance queue. Even completely clean applications still wait for a manual analyst spot-check and senior sign-off because the bank has no Straight-Through Processing (STP).
+
+On a baseline of **2,000 monthly applications**, this creates three concrete issues:
+1. Blended onboarding time sits at **9 business days** (2 to 4 days for clean cases, and 10 to 15+ days for flagged ones).
+2. **22%** of applicants drop off mid-process, usually while stuck in back-and-forth email chases for documents.
+3. Compliance analysts spend **over 60%** of their time sorting out routine, low-risk data gaps instead of investigating actual financial crime risks.
+
+---
+
+## 3. Stakeholders & competing priorities
+
+| Stakeholder | What they want | What they are worried about |
 | :--- | :--- | :--- |
-| **Head of SME Growth** | Convert SME applications in under 24 hours to grow deposits. | High drop-off rates from clunky document chases. |
-| **MLRO (Money Laundering Reporting Officer)** | 100% audit-ready compliance with UK Money Laundering Regulations & ECCTA. | Auto-approving a shell company or missing a 25%+ beneficial owner. |
-| **KYB / Compliance Operations** | Reduce manual review backlog and repetitive email back-and-forth. | False-positive alerts and routine exceptions flooding their daily queue. |
-| **Engineering & Data Leads** | Clean, reliable orchestration across Companies House, biometric IDV, and sanctions APIs. | Ambiguous risk-scoring rules and uncontrolled scope creep. |
-| **SME Applicant (End User)** | Open a business account quickly without resending the same ID twice. | Confusing jargon ("PSC", "UBO") and radio silence after applying. |
+| **Head of SME Growth** | Approve clean SMEs in under 24 hours to grow deposits. | Losing applicants to Starling, Tide, or Barclays during long document chases. |
+| **MLRO (Money Laundering Reporting Officer)** | Full compliance with UK Money Laundering Regulations (MLR 2017) and ECCTA. | Auto-approving a shell company, missing a 25%+ UBO, or facing an FCA fine for weak controls. |
+| **KYB / Compliance Ops** | Clear the backlog and stop sending repetitive chase emails. | False-positive alerts and minor ECCTA gaps clogging their daily queue. |
+| **Engineering & Data Leads** | Clear rules for connecting Companies House, biometric ID, and sanctions APIs. | Vague risk-scoring logic and last-minute scope changes from Compliance. |
+| **SME Applicant** | Open an account quickly without uploading the same ID twice. | Confusing jargon ("PSC", "UBO") and going days with no status update. |
 
 ---
 
-## 3. Executive Business Case (Target Outcomes)
-*(Modeled against an illustrative baseline of 2,000 monthly SME applications)*
+## 4. Target outcomes (Phase 1)
 
-* **Speed:** Introduce Straight-Through Processing (STP) for low-risk UK Ltd companies, cutting their onboarding time from **2–4+ days** (against a **9-day** blended bank average) to **under 24 hours**.
-* **Conversion:** Reduce onboarding abandonment from **22%** to **under 12%**, recovering an estimated **~200 SME accounts per month**.
-* **Efficiency:** Automate routine ECCTA and director-verification nudges to cut manual analyst review hours by **~40%**, freeing capacity for Enhanced Due Diligence (EDD) on high-risk entities.
-* **Compliance:** Maintain a **100% immutable audit trail** of every API check, risk score, and human override for FCA inspection.
+Rather than guessing targets, each goal is benchmarked against what UK competitors and industry averages already achieve:
+
+| Metric | Current Baseline | Phase 1 Target | Why this target is realistic |
+| :--- | :--- | :--- | :--- |
+| **Low-risk onboarding time** | 2-4+ days (9-day blended avg) | **Under 24 hours (STP)** | UK leaders like Starling, Barclays, and HSBC already open straightforward UK Ltd accounts within a day. |
+| **Application drop-off** | 22% | **Under 12%** (~200 saved accounts/mo) | Global onboarding abandonment averages ~10% (Fenergo 2025). Cutting email chases brings Meridian back near the market norm. |
+| **Manual analyst effort** | 60%+ time on routine gaps | **~40% fewer manual hours** | Shifting fixable ECCTA and ID gaps to self-serve frees analysts to focus purely on complex Enhanced Due Diligence (EDD). |
+| **Audit readiness** | Scattered email threads | **100% logged API & override trail** | Every automated score, document upload, and human sign-off is timestamped for FCA inspection. |
 
 ---
 
-## 4. Process Transformation (As-Is vs. To-Be)
+## 5. Process analysis (As-Is vs. To-Be)
 
-### As-Is Process: Legacy API Lookup + Manual Exception Bottleneck (9-Day Blended Avg)
-While Meridian Business Bank runs an automated Companies House lookup at intake, its rigid "Pass or Refer" workflow lacks dynamic risk triage and self-serve remediation. Any post-Nov 2026 ECCTA verification gap, UBO mismatch, or screening false positive dumps the entire case into a single manual compliance queue—triggering email loops and a 22% drop-off rate.
+### Current workflow (As-Is)
+
+Basic API checks run at intake, but there is no way to separate a routine missing ID from a complex offshore ownership structure. Once an applicant replies to an analyst's email, the file drops right back into the same manual queue.
 
 ```mermaid
 flowchart TD
-    A([SME Submits Online Application]) --> B[Basic Companies House & Sanctions API Check]
-    B --> C{100% Clean Match & All ECCTA Verified?}
-    C -->|Yes - Clean Case| I[Manual Analyst Spot-Check - 2 to 4 Days]
-    C -->|No - ECCTA Flag, UBO Mismatch, or Alert| D[Dumped Into Single Manual Compliance Queue]
-    D --> E[Analyst Manually Reconciles Docs, UBOs & Alerts]
+    A([SME Submits Application]) --> B[Basic Companies House & Sanctions API Check]
+    B --> C{100% Clean Match & ECCTA Verified?}
+    C -->|Yes - Clean Case| I[Manual Spot-Check: 2 to 4 Days]
+    C -->|No - ECCTA Flag, UBO Mismatch, or Alert| D[Single Manual Compliance Queue]
+    D --> E[Analyst Reconciles Docs, UBOs & Alerts]
     E --> F{Missing Docs or Unverified ID?}
     F -->|Yes| G[Analyst Sends Manual Email Request]
-    G --> H{Applicant Replies Within 7-Day RFI Window?}
-    H -->|No| X([Applicant Abandons - 22% Drop-Off])
+    G --> H{Reply Within 7-Day RFI Window?}
+    H -->|No| X([Applicant Drops Off - 22% Abandonment])
     H -->|Yes| D
-    F -->|No - All Cleared| J[Mandatory Senior Sign-Off]
+    F -->|No - Cleared| J[Mandatory Senior Sign-Off]
     I --> J
-    J --> K([Account Opened - Blended Avg 9 Business Days])
+    J --> K([Account Opened - 9-Day Blended Avg])
 
     style D fill:#ffe6e6,stroke:#cc0000
     style G fill:#ffe6e6,stroke:#cc0000
     style X fill:#ffcccc,stroke:#990000
 ```
 
-**Key As-Is Pain Points Identified:**
-* **Rigid "Pass or Refer" Triage:** Routine, fixable issues (like one unverified ECCTA director) land in the exact same manual queue as high-risk offshore structures.
-* **Manual Exception Handling & "Email Tennis":** Analysts spend 60%+ of their time manually reconciling routine data mismatches and chasing documents via email.
-* **Re-Entry Delay:** When an applicant finally emails a document back, their case drops to the back of the manual queue instead of resuming automatically.
+Where this breaks down:
+* **No risk triage:** A single-director UK business with one unverified ECCTA flag sits in the same queue as a high-risk offshore structure.
+* **Manual email chases:** Analysts spend most of their week chasing routine documents instead of reviewing actual risk.
+* **Queue re-entry penalty:** Replying to an email does not resume the case; it sends the applicant back into the backlog.
 
 ---
 
-### To-Be Process: 3-Lane Risk-Based KYB Orchestration
-The redesigned workflow introduces a **Dynamic KYB Risk Scoring Engine** backed by parallel API orchestration. Applications are automatically routed into **Green (STP)**, **Amber (Self-Serve Step-Up)**, or **Red (Human EDD)** lanes—eliminating routine manual chases while strengthening FCA audit controls.
+### Proposed workflow (To-Be: 3-Lane Triage)
+
+Instead of "Pass or Refer", the bank introduces a risk-scoring engine that runs Companies House, ECCTA, biometric ID, and sanctions checks in parallel, then splits traffic into three lanes: **Green (STP)**, **Amber (Self-Serve)**, and **Red (Human EDD)**.
 
 ```mermaid
 flowchart TD
-    A([SME Submits Online Application]) --> B[Parallel API Orchestration: Companies House, ECCTA, Biometric IDV & Sanctions]
-    B --> C{Dynamic KYB Risk Scoring Engine}
+    A([SME Submits Application]) --> B[API Checks: Companies House, ECCTA, Biometric ID & Sanctions]
+    B --> C{KYB Risk Scoring Engine}
 
-    C -->|Green: Low Risk & ECCTA Verified| G1[Automated CDD & Immutable Audit Log]
+    C -->|Green: Low Risk & ECCTA Verified| G1[Automated CDD & Full Audit Log]
     G1 --> G2([Account Opened via STP - Under 24 Hours])
-    G2 -.-> G3[Post-Approval 5% Compliance QA Sampling]
+    G2 -.-> G3[Post-Approval 5% Compliance QA Check]
 
-    C -->|Amber: Fixable ECCTA or Doc Gap| M1[Automated Self-Serve Portal Link & Scheduled Reminders]
-    M1 --> M2{Resolved Within 14-Day RFI Window?}
-    M2 -->|No| M3([Auto-Expired - Zero Analyst Time Spent])
-    M2 -->|Yes - Webhook Auto-Resumes| M4{Re-Check Clean?}
+    C -->|Amber: Fixable ECCTA or Doc Gap| M1[Self-Serve Portal Link & Automated Reminders]
+    M1 --> M2{Fixed Within 14-Day RFI Window?}
+    M2 -->|No| M3([Auto-Expired - Zero Analyst Effort])
+    M2 -->|Yes - Webhook Resumes Case| M4{Re-Check Clean?}
     M4 -->|Yes| G1
     M4 -->|No - Tampered Doc or New Alert| R1
 
-    C -->|Red: Complex UBO, High-Risk SIC, or PEP/Sanctions Hit| R1[Specialist Analyst EDD Queue with Pre-Compiled API Dossier]
-    R1 --> R2[Enhanced Due Diligence & Four-Eyes Senior/MLRO Review]
-    R2 --> R3{Within Bank Risk Appetite?}
+    C -->|Red: Complex UBO, High-Risk SIC, or PEP/Sanctions Hit| R1[Specialist EDD Queue with Pre-Built API Dossier]
+    R1 --> R2[Enhanced Due Diligence & Four-Eyes Review]
+    R2 --> R3{Within Risk Appetite?}
     R3 -->|Yes| R4([Approved with Ongoing Monitoring - 3 to 5 Days])
-    R3 -->|No| R5([Application Declined & Logged for FCA Audit])
+    R3 -->|No| R5([Declined & Logged for FCA Audit])
 
     style G1 fill:#e6f4ea,stroke:#137333
     style G2 fill:#ceead6,stroke:#137333
@@ -101,15 +121,19 @@ flowchart TD
     style R5 fill:#f8d7da,stroke:#842029
 ```
 
-**Key To-Be Improvements & Compliance Guardrails:**
-* **Green Lane (STP — Under 24 Hours):** Clean, low-risk UK Ltd firms bypass manual queues entirely, supported by immutable audit logging and post-approval 5% QA sampling.
-* **Amber Lane (Self-Serve Remediation):** Applicants with a routine gap (e.g., an unverified ECCTA director) receive an automated portal link and auto-resume via webhook upon completion—eliminating "email tennis" and back-of-the-queue delays.
-* **Amber-to-Red Escalation & Auto-Expiry:** Suspicious uploads or failed biometric re-checks escalate directly to human EDD, while unresponsive cases auto-expire after 14 days with zero analyst effort.
-* **Red Lane (Focused EDD & Four-Eyes Control):** Complex or high-risk entities reach specialists with a pre-compiled API dossier and require dual sign-off before approval or formal decline.
+Key design decisions and guardrails:
+* **Green Lane (STP):** Simple UK Ltd companies with verified directors, low-risk SIC codes, and clean screening open in under 24 hours. To keep the MLRO comfortable with zero pre-approval human review, every check is logged and Compliance runs a **5% post-approval QA sample**.
+* **Amber Lane (Self-Serve):** Routine gaps (like a co-director who missed the ECCTA deadline) trigger an automated portal link and scheduled nudges. Once uploaded, a webhook re-checks the case and moves it forward immediately instead of pushing it to the back of a queue.
+* **Built-in edge cases:** If an Amber upload fails biometrics or looks tampered with, it escalates straight to Red EDD. If an applicant stops responding for 14 days, the case auto-expires without an analyst ever touching it.
+* **Red Lane (Human EDD):** Specialists get a pre-built API dossier so they spend time investigating source of funds and layered ownership, not copying registry data. Approval or rejection requires Four-Eyes sign-off (Senior Analyst or MLRO).
 
 ---
 
-### Sources & Assumptions
-* *Market and regulatory statistics are sourced from [Companies House Official Press Release (18 Nov 2026)](https://www.gov.uk/government/news/identity-verification-is-making-the-uks-company-register-more-trustworthy), [Kyckr — The State of Business Banking Onboarding in 2026 (Sep 2026)](https://kyckr.com/guides-and-reports/business-banking-onboarding-2026), [Kyckr — The Data Blind Spot: UK FCA AML Fines 2020–2025 (Jan 2026)](https://kyckr.com/guides-and-reports/kyckr-report-uk-aml-fines), and [Fenergo — Financial Crime Industry Trends 2025 (Oct 2025)](https://www.fenergo.com/newsroom/global-financial-institutions-struggle-with-rising-client-losses-and-compliance-costs-as-ai-adoption-increases-fenergo).*
-* *Meridian Business Bank and its internal operational baseline metrics are modeled for this self-initiated Business Analysis portfolio case study.*
+## 6. Sources & project scope
 
+* **Companies House (18 Nov 2026):** [Identity verification is making the UK's company register more trustworthy](https://www.gov.uk/government/news/identity-verification-is-making-the-uks-company-register-more-trustworthy) (11.4% compliance/enforcement pathway figure)
+* **Kyckr (Sep 2026):** [The State of Business Banking Onboarding in 2026](https://kyckr.com/guides-and-reports/business-banking-onboarding-2026) (91% extra documents, 28% UBO delay)
+* **Kyckr (Jan 2026):** [The Data Blind Spot: Why UK Banks Get Fined by the FCA](https://kyckr.com/guides-and-reports/kyckr-report-uk-aml-fines) (68% of 2020-2025 FCA AML fines linked to poor data)
+* **Fenergo (Oct 2025):** [Financial Crime Industry Trends 2025](https://www.fenergo.com/newsroom/global-financial-institutions-struggle-with-rising-client-losses-and-compliance-costs-as-ai-adoption-increases-fenergo) (70% client loss and ~10% average abandonment benchmark)
+
+*Note: Meridian Business Bank and its internal baseline figures (2,000 monthly applications, 9-day average, 22% drop-off) are modeled for this case study.*
