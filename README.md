@@ -69,7 +69,7 @@ flowchart TD
     D --> E[Analyst Reconciles Docs, UBOs & Alerts]
     E --> F{Missing Docs or Unverified ID?}
     F -->|Yes| G[Analyst Sends Manual Email Request]
-    G --> H{Reply Within 7 Days RFI Window?}
+    G --> H{Reply Within 7 Days (RFI Window)?}
     H -->|No| X([Applicant Drops Off - 22% Abandonment])
     H -->|Yes| D
     F -->|No - Cleared| J[Mandatory Senior Sign Off]
@@ -102,7 +102,7 @@ flowchart TD
     G2 -.-> G3[Post Approval 5% Compliance QA Check]
 
     C -->|Amber: Fixable ECCTA or Doc Gap| M1[Self Serve Portal Link & Automated Reminders]
-    M1 --> M2{Fixed Within 14 Days RFI Window?}
+    M1 --> M2{Fixed Within 14 Days (RFI Window)?}
     M2 -->|No| M3([Auto Expired - Zero Analyst Effort])
     M2 -->|Yes - Webhook Resumes Case| M4{Re-Check Clean?}
     M4 -->|Yes| G1
@@ -129,7 +129,31 @@ Key design decisions and guardrails:
 
 ---
 
-## 6. Sources & project scope
+## 6. Phase 1 scope & key trade offs
+
+Trying to automate every UK business type in a single release usually stalls banking projects before launch. Phase 1 deliberately targets the high volume core so the bank gets measurable speed and drop off gains early.
+
+**In scope (Phase 1)**
+* **Entity type:** UK Private Limited Companies (Ltd) with UK resident directors and direct individual shareholders.
+* **Checks automated:** Companies House status, SIC code, ECCTA director/PSC verification flags, biometric ID, and PEP/sanctions screening.
+* **Output:** Automated routing into Green (STP), Amber (Self Serve), or Red (EDD) queues.
+
+**Out of scope (deferred to Phase 2)**
+* **Complex legal structures:** LLPs, charities, trusts, clubs, and entities with layered corporate or overseas parent companies. Trusts and charities do not sit cleanly on the standard Companies House API, so they stay on the manual track in Phase 1.
+* **Sole traders:** Handled under personal KYC rather than corporate KYB.
+* **Core banking rebuild:** The underlying legacy account creation engine stays untouched. The new KYB engine simply passes an "Approved" trigger to it once checks clear.
+
+**Key stakeholder trade offs agreed**
+
+| Decision | Competing priorities | Agreed compromise |
+| :--- | :--- | :--- |
+| **Zero human review on Green STP** | Growth pushed for under 24 hour approvals; the MLRO refused to remove human checks after recent FCA onboarding fines. | Restrict STP strictly to clean, low risk UK Ltds, store every raw API response for audit, and run a **5% post approval QA sample** by Compliance. |
+| **14th day Amber auto expiry** | Growth wanted to chase silent applicants indefinitely to save conversions; Ops did not want stale cases clogging reporting. | Trigger automated portal nudges on Days 2, 6, and 11, then auto expire on Day 14 with zero analyst effort. Applicants can resume later if needed. |
+| **UK Ltds only for launch** | Commercial leads wanted all SMEs automated on day one; Engineering flagged heavy custom build work for non-Ltd registries. | Launch Phase 1 for UK Ltd companies first (the majority of SME volume) and tackle LLPs, charities, and complex structures in Phase 2. |
+
+---
+
+## 7. Sources & project scope
 
 * **Companies House (18 Nov 2026):** [Identity verification is making the UK's company register more trustworthy](https://www.gov.uk/government/news/identity-verification-is-making-the-uks-company-register-more-trustworthy) (11.4% compliance/enforcement pathway figure)
 * **Kyckr (Sep 2026):** [The State of Business Banking Onboarding in 2026](https://kyckr.com/guides-and-reports/business-banking-onboarding-2026) (91% extra documents, 28% UBO delay)
